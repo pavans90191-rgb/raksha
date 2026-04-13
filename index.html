@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body, html { margin: 0; padding: 0; background: black; overflow: hidden; color: #0f0; font-family: 'Courier New', monospace; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; }
+        .content { position: absolute; top: 15%; width: 100%; text-align: center; z-index: 10; pointer-events: none; }
+        img { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #0f0; }
+        #status { font-size: 28px; margin-top: 20px; text-shadow: 0 0 10px #0f0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="content" id="main-ui">
+        <img src="raksha123.jpg.jpeg" alt="Friend">
+        <h1>Analyzing Profile: [RAKSHA]</h1>
+        <div id="status">Initializing System...</div>
+    </div>
+
+    <script>
+        // Matrix Effect
+        const canvas = document.createElement('canvas');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const drops = Array(Math.floor(canvas.width / 20)).fill(1);
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0'; ctx.font = '15px monospace';
+            drops.forEach((y, i) => {
+                const text = String.fromCharCode(Math.random() * 128);
+                ctx.fillText(text, i * 20, y * 20);
+                if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 50);
+
+        // Prank Sequence
+        const status = document.getElementById('status');
+        const mainUI = document.getElementById('main-ui');
+        const tasks = ["Accessing files...", "Bypassing Security...", "Extracting Data...", "SYSTEM OVERLOAD!"];
+        
+        let i = 0;
+        let interval = setInterval(() => {
+            if(i < tasks.length) {
+                status.innerText = tasks[i++];
+            } else {
+                clearInterval(interval);
+                document.body.style.backgroundColor = "darkred";
+                mainUI.innerHTML = `
+                    <h1 style="font-size: 60px; color: white;">ACCESS DENIED</h1>
+                    <p style="font-size: 24px; color: white;">Identity compromised. Secrets leaked.</p>
+                    <p style="color: #ffcccc;">hacked by [PAVAN]</p>
+                    
+                `;
+            }
+        }, 2500);
+    </script>
+</body>
+</html>
